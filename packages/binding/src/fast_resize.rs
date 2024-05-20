@@ -58,6 +58,9 @@ pub enum ResizeFit {
   /// Preserving aspect ratio
   /// resize the image to be as large as possible while ensuring its dimensions are less than or equal to both those specified.
   Inside,
+  /// Keep the size of the image unchanged, but resize the width or height to the specified dimensions.
+  /// Background color needs to be filled in this case.
+  Contain,
 }
 
 impl Default for ResizeFit {
@@ -109,6 +112,12 @@ pub fn fast_resize(img: &DynamicImage, options: FastResizeOptions) -> Result<Ima
     ResizeFit::Inside => {
       let (width, height) =
         crate::utils::resize_dimensions(width, height, dst_width, dst_height, false);
+      dst_width = width;
+      dst_height = height;
+    }
+    ResizeFit::Contain => {
+      let (width, height) =
+        crate::utils::resize_dimensions(width, height, dst_width, dst_height, true);
       dst_width = width;
       dst_height = height;
     }

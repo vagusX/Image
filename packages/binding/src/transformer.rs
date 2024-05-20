@@ -489,6 +489,13 @@ impl Task for EncodeTask {
             filter.unwrap_or_default().into(),
           )
         }
+        ResizeFit::Contain => {
+          meta.image = meta.image.resize(
+            width,
+            height.unwrap_or(((width as f32 / raw_width as f32) * (raw_height as f32)) as u32),
+            filter.unwrap_or_default().into(),
+          )
+        }
       }
     }
     if let Some(options) = self.image_transform_args.fast_resize {
