@@ -1,0 +1,24 @@
+{
+  "before": {
+    "meanStraightRgbError": 29.702526021832952,
+    "maxStraightRgbError": 255,
+    "maxAlphaError": 1,
+    "twoPixelSample": [
+      32,
+      0,
+      255,
+      128
+    ]
+  },
+  "after": {
+    "meanStraightRgbError": 3.1302361005331303,
+    "maxStraightRgbError": 198,
+    "maxAlphaError": 1,
+    "twoPixelSample": [
+      64,
+      0,
+      191,
+      128
+    ]
+  }
+}
